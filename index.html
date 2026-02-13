@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Maanyta ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(135deg,#ffc0cb,#ff9aa2,#ff6f91);
+    position: relative;
+}
+
+/* Moving soft light background */
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 60%);
+    animation: bgMove 12s linear infinite;
+}
+
+@keyframes bgMove {
+    from { transform: translate(-20%, -20%) rotate(0deg); }
+    to { transform: translate(-10%, -10%) rotate(360deg); }
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: rgba(255,0,0,0.7);
+    font-size: 22px;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+.card {
+    width: 95%;
+    max-width: 420px;
+    background: rgba(255,240,245,0.95);
+    border-radius: 26px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+    overflow: hidden;
+    animation: pop 0.8s ease;
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes pop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.header {
+    background: linear-gradient(45deg,#ff4d6d,#ff758f);
+    padding: 14px;
+    color: white;
+    text-align: center;
+    font-weight: 600;
+}
+
+.content {
+    padding: 28px;
+    text-align: center;
+}
+
+h1 {
+    color: #c9184a;
+}
+
+.countdown {
+    font-size: 40px;
+    font-weight: 700;
+    color: #ff4d6d;
+    margin: 20px 0;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.btn-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+    position: relative;
+}
+
+button {
+    border: none;
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+.no {
+    background: #ffe5ec;
+}
+
+/* Chat */
+.chat {
+    text-align: left;
+    margin-top: 20px;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.bubble {
+    background: linear-gradient(45deg,#ff4d6d,#ff758f);
+    color: white;
+    padding: 10px 14px;
+    border-radius: 16px;
+    margin: 8px 0;
+    width: fit-content;
+    max-width: 80%;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Secret area */
+.secret-area {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    text-align: right;
+}
+
+.secret-heart {
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.secret-hint {
+    font-size: 11px;
+    color: #c9184a;
+    margin-bottom: 4px;
+}
+
+/* Secret popup */
+.secret-message {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.secret-box {
+    background: #fff0f5;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 350px;
+    text-align: center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="header">❤️ For Maanyta ❤️</div>
+
+    <div class="content">
+        <h1 id="titleText">Are you ready, my love? 💕</h1>
+        <div class="countdown" id="countdown">10</div>
+
+        <div id="proposal" style="display:none;">
+            <h1>I love you so much, do you love me? ❤️</h1>
+
+            <div class="btn-container">
+                <button class="yes" id="yesBtn">Yes 💖</button>
+                <button class="no" id="noBtn">No 🙈</button>
+            </div>
+        </div>
+
+        <div class="chat" id="chat" style="display:none;"></div>
+    </div>
+
+    <div class="secret-area">
+        <div class="secret-hint">Tap ×5 💌</div>
+        <div class="secret-heart" onclick="tapHeart()">❤️</div>
+    </div>
+</div>
+
+<div class="secret-message" id="secretMessage">
+    <div class="secret-box">
+        <h2>Secret For You ❤️</h2>
+        <p>
+            You are my once in a lifetime love.<br><br>
+            I will always choose you, every single day.<br><br>
+            You are my safe place, my happiness, my everything.
+        </p>
+        <button onclick="closeSecret()">Close 💕</button>
+    </div>
+</div>
+
+<script>
+
+/* Countdown */
+let timeLeft = 10;
+const countdownEl = document.getElementById("countdown");
+
+const timer = setInterval(() => {
+    timeLeft--;
+    countdownEl.innerText = timeLeft;
+    if (timeLeft <= 0) {
+        clearInterval(timer);
+        countdownEl.style.display = 'none';
+        document.getElementById("titleText").style.display = 'none';
+        document.getElementById("proposal").style.display = 'block';
+    }
+}, 1000);
+
+/* YES / NO interaction */
+let yesScale = 1;
+let noScale = 1;
+let noClickCount = 0;
+
+let noTexts = [
+    "No 🙈",
+    "Are you sure? 😳",
+    "Really sure? 🥺",
+    "Last chance 👀"
+];
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", handleNo);
+noBtn.addEventListener("click", handleNo);
+
+function handleNo() {
+
+    yesScale += 0.15;
+    noScale -= 0.07;
+
+    if (yesScale > 3) yesScale = 3;
+    if (noScale < 0.4) noScale = 0.4;
+
+    yesBtn.style.transform = `scale(${yesScale})`;
+    noBtn.style.transform = `scale(${noScale})`;
+
+    if (noClickCount < noTexts.length - 1) {
+        noClickCount++;
+        noBtn.innerText = noTexts[noClickCount];
+    }
+
+    noBtn.style.position = "relative";
+    noBtn.style.left = Math.random() * 50 - 25 + "px";
+    noBtn.style.top = Math.random() * 20 - 10 + "px";
+
+    if (yesScale >= 2.5) {
+        burstHearts();
+    }
+}
+
+/* YES click */
+yesBtn.addEventListener("click", sayYes);
+
+const messages = [
+    "Bubu, you will always mean the world to me. ❤️",
+    "From the moment you came into my life, everything became brighter.",
+    "I love you bohottt saaraaaa babuuuuuuu",
+    "I promise to stand by you, support you through everything.",
+    "I know I am dumb but jaisa bhi hun ab aapka hi hu. 💕",
+    "No matter where life takes us, my heart will always choose you. ❤️"
+];
+
+function sayYes() {
+    document.getElementById("proposal").style.display = 'none';
+    const chat = document.getElementById("chat");
+    chat.style.display = 'block';
+
+    messages.forEach((msg, i) => {
+        setTimeout(() => {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            bubble.innerText = msg;
+            chat.appendChild(bubble);
+            chat.scrollTop = chat.scrollHeight;
+        }, i * 1500);
+    });
+
+    burstHearts();
+}
+
+/* Secret unlock */
+let heartTapCount = 0;
+
+function tapHeart() {
+    heartTapCount++;
+    if (heartTapCount >= 5) {
+        document.getElementById("secretMessage").style.display = 'flex';
+        heartTapCount = 0;
+    }
+}
+
+function closeSecret() {
+    document.getElementById("secretMessage").style.display = 'none';
+}
+
+/* Floating hearts */
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerText = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+
+function burstHearts() {
+    for (let i = 0; i < 35; i++) {
+        setTimeout(createHeart, i * 80);
+    }
+}
+
+setInterval(createHeart, 800);
+
+</script>
+
+</body>
+</html>
